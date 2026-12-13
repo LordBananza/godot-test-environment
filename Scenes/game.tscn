@@ -1,0 +1,19 @@
+[gd_scene format=3 uid="uid://btb0kwlbxcm88"]
+
+[ext_resource type="PackedScene" uid="uid://dankjfo36fw6a" path="res://Scenes/spring_bot.tscn" id="1_ebmjs"]
+
+[sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ebmjs"]
+
+[node name="Node2D" type="Node2D" unique_id=465608433]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=1102098336]
+zoom = Vector2(4, 4)
+
+[node name="SpringBot" parent="." unique_id=1399879786 instance=ExtResource("1_ebmjs")]
+position = Vector2(-6, 2)
+
+[node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1691192202]
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="StaticBody2D" unique_id=377111925]
+position = Vector2(1, 29)
+shape = SubResource("WorldBoundaryShape2D_ebmjs")
