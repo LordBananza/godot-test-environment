@@ -1,6 +1,7 @@
 [gd_scene format=3 uid="uid://btb0kwlbxcm88"]
 
 [ext_resource type="PackedScene" uid="uid://dankjfo36fw6a" path="res://Scenes/spring_bot.tscn" id="1_ebmjs"]
+[ext_resource type="VideoStream" uid="uid://b08yx8ihmtm8m" path="res://Assets/test.ogv" id="1_qxrlw"]
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ebmjs"]
 
@@ -8,6 +9,18 @@
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=1102098336]
 zoom = Vector2(4, 4)
+
+[node name="VideoStreamPlayer" type="VideoStreamPlayer" parent="." unique_id=2073037516]
+offset_left = -57.0
+offset_top = -179.0
+offset_right = 1023.0
+offset_bottom = 1741.0
+scale = Vector2(0.10885241, 0.10885241)
+offset_transform_enabled = true
+stream = ExtResource("1_qxrlw")
+autoplay = true
+loop = true
+buffering_msec = 10
 
 [node name="SpringBot" parent="." unique_id=1399879786 instance=ExtResource("1_ebmjs")]
 position = Vector2(-6, 2)
