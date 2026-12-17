@@ -4,6 +4,9 @@ extends CharacterBody2D
 const SPEED = 100.0
 const JUMP_VELOCITY = -0.0
 var upwardsAccel = 0
+@onready var wheels: AnimatedSprite2D = $Wheels
+@onready var toadsworth: Node3D = $"SubViewport/toadsworth2"
+@onready var animation: AnimationPlayer = $"SubViewport/toadsworth2/AnimationPlayer"
 
 
 func _physics_process(delta: float) -> void:
@@ -24,7 +27,19 @@ func _physics_process(delta: float) -> void:
 	var direction := Input.get_axis("ui_left", "ui_right")
 	if direction:
 		velocity.x = direction * SPEED
+		if direction == 1:
+			wheels.play("Forward")
+			animation.play("Idle")
+		else:
+			wheels.play("Backward")
+			animation.stop()
 	else:
 		velocity.x = move_toward(velocity.x, 0, SPEED)
+		animation.stop()
 
 	move_and_slide()
+
+
+func _on_wheels_animation_looped() -> void:
+	if (velocity.x == 0):
+		wheels.stop();

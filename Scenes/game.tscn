@@ -2,6 +2,14 @@
 
 [ext_resource type="PackedScene" uid="uid://dankjfo36fw6a" path="res://Scenes/spring_bot.tscn" id="1_ebmjs"]
 [ext_resource type="VideoStream" uid="uid://b08yx8ihmtm8m" path="res://Assets/test.ogv" id="1_qxrlw"]
+[ext_resource type="PackedScene" uid="uid://st1jynmo7wyu" path="res://Assets/toadsworth.glb" id="2_wrm1d"]
+[ext_resource type="Script" uid="uid://bkce82b4wbjjq" path="res://Assets/toadsworth.gd" id="4_3dryh"]
+
+[sub_resource type="ViewportTexture" id="ViewportTexture_yqxmo"]
+viewport_path = NodePath("SpringBot/SubViewport")
+
+[sub_resource type="RectangleShape2D" id="RectangleShape2D_yqxmo"]
+size = Vector2(21, 39)
 
 [sub_resource type="WorldBoundaryShape2D" id="WorldBoundaryShape2D_ebmjs"]
 
@@ -22,8 +30,38 @@ autoplay = true
 loop = true
 buffering_msec = 10
 
+[node name="TextureRect" type="TextureRect" parent="." unique_id=833543202]
+offset_right = 40.0
+offset_bottom = 40.0
+texture = SubResource("ViewportTexture_yqxmo")
+expand_mode = 1
+
+[node name="StaticBody2D" type="StaticBody2D" parent="TextureRect" unique_id=1244711104]
+position = Vector2(16.5, 20.5)
+
+[node name="CollisionShape2D" type="CollisionShape2D" parent="TextureRect/StaticBody2D" unique_id=2103189864]
+shape = SubResource("RectangleShape2D_yqxmo")
+
 [node name="SpringBot" parent="." unique_id=1399879786 instance=ExtResource("1_ebmjs")]
 position = Vector2(-6, 2)
+
+[node name="SubViewport" type="SubViewport" parent="SpringBot" unique_id=769860172]
+transparent_bg = true
+
+[node name="toadsworth2" parent="SpringBot/SubViewport" unique_id=1661857147 instance=ExtResource("2_wrm1d")]
+transform = Transform3D(0.031, 0, 0, 0, 0.031, 0, 0, 0, 0.031, 0, 0, 0)
+script = ExtResource("4_3dryh")
+
+[node name="Camera3D" type="Camera3D" parent="SpringBot/SubViewport" unique_id=1230172177]
+transform = Transform3D(1.1924881e-08, 0, -1, 0, 1, 0, 1, 0, 1.1924881e-08, -6.6527004, 1.7712698, 0.018072605)
+fov = 34.4
+
+[node name="DirectionalLight3D" type="DirectionalLight3D" parent="SpringBot/SubViewport" unique_id=1688489936]
+transform = Transform3D(1, 0, 0, 0, -4.371139e-08, 1, 0, -1, -4.371139e-08, 0, 8.770344, 5.599962)
+light_energy = 0.842
+light_angular_distance = 90.0
+light_specular = 0.0
+directional_shadow_mode = 0
 
 [node name="StaticBody2D" type="StaticBody2D" parent="." unique_id=1691192202]
 

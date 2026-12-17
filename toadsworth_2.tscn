@@ -1,0 +1,15 @@
+[gd_scene format=3 uid="uid://dfxqhtxribxmg"]
+
+[ext_resource type="PackedScene" uid="uid://st1jynmo7wyu" path="res://Assets/toadsworth.glb" id="1_niwnb"]
+[ext_resource type="Script" uid="uid://bk5hka31b3ipe" path="res://toadsworth_2.gd" id="2_0p4ov"]
+
+[node name="toadsworth2" unique_id=513940809 instance=ExtResource("1_niwnb")]
+script = ExtResource("2_0p4ov")
+
+[node name="Skeleton3D" parent="toadsworth_skeleton" parent_id_path=PackedInt32Array(781863066) index="0" unique_id=1285085225]
+bones/8/rotation = Quaternion(-0.13715033, -0.067062676, -0.4453091, 0.8822654)
+bones/9/rotation = Quaternion(7.0157113e-10, 1.2949834e-08, -0.09358866, 0.99561095)
+bones/19/rotation = Quaternion(-0.11456604, 0.069177404, 0.43828017, 0.8888192)
+bones/20/rotation = Quaternion(0.14377348, 0.1096449, 4.1664926e-08, 0.98351777)
+bones/21/rotation = Quaternion(-0.40870366, 0.45608082, 0.044992197, 0.78925747)
+bones/22/rotation = Quaternion(0.0128909135, -0.011814344, 0.53647995, 0.84373194)
